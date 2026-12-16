@@ -799,7 +799,6 @@ function toggleMusic() {
 let currentScene = 1;
 const totalScenes = 7;
 
-<script>
 
 /* BIRTHDAY BACKGROUND MUSIC */
 
@@ -814,17 +813,17 @@ function toggleBirthdayMusic() {
 
         birthdayMusic.play()
             .then(() => {
-                musicButton.innerHTML = "🔊 MUSIC ON";
+                musicButton.textContent = "🔊 MUSIC ON";
             })
             .catch((error) => {
                 console.error("Music error:", error);
-                musicButton.innerHTML = "🎵 TAP TO PLAY";
+                musicButton.textContent = "🎵 TAP TO PLAY";
             });
 
     } else {
 
         birthdayMusic.pause();
-        musicButton.innerHTML = "🎵 PLAY MUSIC";
+        musicButton.textContent = "🎵 PLAY MUSIC";
 
     }
 }
