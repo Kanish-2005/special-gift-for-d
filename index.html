@@ -183,6 +183,29 @@ button:hover {
   color: rgba(255,255,255,.55);
 }
 
+/* MUSIC BUTTON */
+#musicButton {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border: 1px solid var(--gold);
+  background: rgba(0,0,0,.7);
+  color: var(--cream);
+  border-radius: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+#musicButton:hover {
+  background: var(--gold);
+  color: #17100a;
+}
+
 /* Countdown */
 .countdown {
   display: flex;
@@ -589,6 +612,11 @@ button:hover {
     border-right-width: 37.5vw;
   }
   .envelope-wrap { height: 150px; }
+  #musicButton {
+    top: 12px;
+    right: 12px;
+    padding: 10px 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -604,6 +632,16 @@ button:hover {
 
 <div id="particles"></div>
 <div class="progress" id="progress"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="birthdayMusic" loop preload="auto">
+  <source src="birthday-bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC CONTROL BUTTON -->
+<button id="musicButton" onclick="toggleMusic()">
+  🎵 MUSIC OFF
+</button>
 
 <!-- SCENE 1: WELCOME -->
 <section class="scene active" id="scene1">
@@ -754,18 +792,73 @@ button:hover {
 <div class="footer">MADE WITH ❤️ · 19.12.2026</div>
 
 <script>
-/* SCENE NAVIGATION */
-let currentScene = 1;
-const totalScenes = 7;
+
+/* ==================================
+   BACKGROUND MUSIC
+================================== */
+
+const birthdayMusic = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+
+let musicStarted = false;
+
+birthdayMusic.volume = 0.5;
+
+/* Start music on first experience click */
+function startMusic() {
+
+  if (musicStarted) return;
+
+  birthdayMusic.play().then(() => {
+
+    musicStarted = true;
+    musicButton.innerHTML = "🔊 MUSIC ON";
+
+  }).catch(error => {
+
+    console.log("Music could not start:", error);
+
+  });
+
+}
+
+/* Music ON / OFF */
+function toggleMusic() {
+
+  if (birthdayMusic.paused) {
+
+    birthdayMusic.play().then(() => {
+
+      musicStarted = true;
+      musicButton.innerHTML = "🔊 MUSIC ON";
+
+    }).catch(error => {
+
+      console.log("Music could not play:", error);
+
+    });
+
+  } else {
+
+    birthdayMusic.pause();
+    musicButton.innerHTML = "🎵 MUSIC OFF";
+
+  }
+
+}
+
 
 /* SCENE NAVIGATION */
 let currentScene = 1;
 const totalScenes = 7;
-
-// KEEP THE REST OF YOUR ORIGINAL JAVASCRIPT BELOW
-</script>
 
 function goTo(number) {
+
+  /* Start music on first scene navigation */
+  if (!musicStarted) {
+    startMusic();
+  }
+
   document.querySelectorAll(".scene").forEach(scene => {
     scene.classList.remove("active");
   });
@@ -779,6 +872,7 @@ function goTo(number) {
 
   if (number === 3) startDAnimation();
 }
+
 
 /* COUNTDOWN TO 19 DECEMBER 2026 */
 function updateCountdown() {
@@ -806,6 +900,7 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
 
 /* AUTOMATIC D DESIGN TRANSFORMATION */
 const dStyles = [
@@ -841,11 +936,13 @@ function startDAnimation() {
   }, 1800);
 }
 
+
 /* OPEN LETTER */
 function openLetter() {
   document.getElementById("envelope").classList.add("open");
   document.getElementById("letterText").classList.add("show");
 }
+
 
 /* OPEN GIFT */
 let giftOpened = false;
@@ -863,6 +960,7 @@ function openGift() {
     launchCelebration();
   }, 1000);
 }
+
 
 /* FLOATING EMOJIS ON EVERY SCENE */
 const particleSymbols = ["✨", "♡", "🦋", "⭐", "💫", "❤️", "✦", "🌙", "💖"];
@@ -887,6 +985,7 @@ function createParticle() {
 
 setInterval(createParticle, 420);
 
+
 /* EXTRA CELEBRATION */
 function launchCelebration() {
   for (let i = 0; i < 45; i++) {
@@ -894,10 +993,12 @@ function launchCelebration() {
   }
 }
 
+
 /* START WITH A FEW PARTICLES */
 for (let i = 0; i < 18; i++) {
   setTimeout(createParticle, i * 180);
 }
+
 </script>
 
 </body>
