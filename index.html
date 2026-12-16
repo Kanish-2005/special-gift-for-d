@@ -799,6 +799,43 @@ function toggleMusic() {
 let currentScene = 1;
 const totalScenes = 7;
 
+<script>
+
+/* BIRTHDAY BACKGROUND MUSIC */
+
+const birthdayMusic = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+
+birthdayMusic.volume = 0.5;
+
+function toggleBirthdayMusic() {
+
+    if (birthdayMusic.paused) {
+
+        birthdayMusic.play()
+            .then(() => {
+                musicButton.innerHTML = "🔊 MUSIC ON";
+            })
+            .catch((error) => {
+                console.error("Music error:", error);
+                musicButton.innerHTML = "🎵 TAP TO PLAY";
+            });
+
+    } else {
+
+        birthdayMusic.pause();
+        musicButton.innerHTML = "🎵 PLAY MUSIC";
+
+    }
+}
+
+/* SCENE NAVIGATION */
+let currentScene = 1;
+const totalScenes = 7;
+
+// KEEP THE REST OF YOUR ORIGINAL JAVASCRIPT BELOW
+</script>
+
 function goTo(number) {
   document.querySelectorAll(".scene").forEach(scene => {
     scene.classList.remove("active");
